@@ -2,9 +2,6 @@
 AI-Powered Geological, Mining and Reporting Solution for CMPDI / CIL Subsidiaries
 
 
-click on RUN Windows 
-
-(OR)
 
 ## 1. System requirements
 
