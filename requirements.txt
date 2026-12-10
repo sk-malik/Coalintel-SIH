@@ -1,0 +1,36 @@
+# All versions use >= rather than == so pip picks a pre-built wheel matching
+# whatever Python version you have, instead of forcing an old exact version
+# that may need to be compiled from source (requires a C/C++ compiler you
+# likely don't have installed). If you hit a "metadata-generation-failed" /
+# compiler-not-found error again, it means pip couldn't find a wheel for
+# that package + your Python version -- relaxing the pin like this is the fix.
+
+# --- Web framework / server ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.6
+python-multipart>=0.0.9
+pydantic>=2.9.2
+
+# --- Database ---
+SQLAlchemy>=2.0.35
+
+# --- ML / classification ---
+scikit-learn>=1.5.2
+joblib>=1.4.2
+numpy>=1.26.4
+
+# --- Document extraction (PDF / OCR / Office) ---
+pymupdf>=1.24.10          # fast text extraction from digital PDFs (imported as `fitz`)
+pytesseract>=0.3.13       # OCR for scanned PDFs / images (requires system tesseract-ocr)
+Pillow>=10.4.0
+pandas>=2.2.3
+openpyxl>=3.1.5           # .xlsx read/write
+
+# --- Report generation ---
+reportlab>=4.2.5
+python-docx>=1.1.2
+
+# --- Analytics ---
+
+# --- Config ---
+python-dotenv>=1.0.1

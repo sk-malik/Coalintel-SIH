@@ -1,0 +1,26 @@
+{
+  "trained_at": "2026-09-23T11:47:48.368460+00:00",
+  "train_samples": 108,
+  "test_samples": 36,
+  "classes": [
+    "Environmental Report",
+    "Equipment Report",
+    "Exploration Report",
+    "Geological Report",
+    "Mine Development",
+    "Other Mining Documents",
+    "Production Report",
+    "Safety Report"
+  ],
+  "test_accuracy": 1.0,
+  "per_class_f1": {
+    "Environmental Report": 1.0,
+    "Equipment Report": 1.0,
+    "Exploration Report": 1.0,
+    "Geological Report": 1.0,
+    "Mine Development": 1.0,
+    "Other Mining Documents": 1.0,
+    "Production Report": 1.0,
+    "Safety Report": 1.0
+  }
+}

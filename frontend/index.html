@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CoalIntel AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login-screen" class="min-h-screen flex">
+  <div class="hidden lg:flex lg:w-1/2 login-illustration flex-col justify-between p-12">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-amber-500/20">CI</div>
+      <div>
+        <h1 class="text-xl font-bold text-slate-900 leading-none">CoalIntel AI</h1>
+        <p class="text-xs text-slate-400 mt-1">From Documents to Decisions</p>
+      </div>
+    </div>
+    <div>
+      <h2 class="text-3xl font-bold text-slate-900 mb-8 leading-tight">From Documents<br />to Decisions</h2>
+      <div class="space-y-4 mb-10">
+        <div class="feature-row">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></span>
+          AI-Powered Document Analysis
+        </div>
+        <div class="feature-row">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+          Mining Intelligence &amp; Reporting
+        </div>
+        <div class="feature-row">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+          Compliance Monitoring
+        </div>
+        <div class="feature-row">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></span>
+          Trusted &amp; Traceable Derived Insights
+        </div>
+      </div>
+      <div class="tagline-strip">
+        <span>Cleaner Mines</span><span>Smarter Decisions</span><span>Sustainable India</span>
+      </div>
+    </div>
+    <div></div>
+  </div>
+
+  <div class="flex-1 flex items-center justify-center p-6" style="background:var(--bg-app)">
+    <div class="w-full max-w-sm login-card rounded-2xl shadow-2xl p-8">
+      <div class="flex items-center gap-3 mb-6 lg:hidden">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-amber-500/20">CI</div>
+        <h1 class="text-xl font-bold text-slate-900 leading-none">CoalIntel AI</h1>
+      </div>
+      <h2 class="text-lg font-bold text-slate-900 mb-1">CoalIntel AI</h2>
+      <p class="text-xs text-slate-500 mb-6">Sign in to your mining intelligence dashboard.</p>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Username</label>
+          <div class="input-icon-wrap mt-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+            <input id="login-username" type="text" value="admin" class="w-full rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Password</label>
+          <div class="input-icon-wrap mt-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+            <input id="login-password" type="password" value="admin123" class="w-full rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <label class="flex items-center gap-1.5"><input type="checkbox" checked /> Remember me</label>
+          <span class="text-slate-500">Forgot password?</span>
+        </div>
+        <p id="login-error" class="text-xs text-red-400 hidden"></p>
+        <button type="submit" class="btn-gradient w-full text-white text-sm font-semibold py-2.5 rounded-lg flex items-center justify-center gap-2">
+          Sign In <span>&rarr;</span>
+        </button>
+        <p class="text-[11px] text-slate-500 text-center pt-1">Demo credentials: admin / admin123</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app-shell" class="hidden min-h-screen flex">
+
+  <aside class="w-60 shrink-0 flex flex-col" style="background:var(--bg-sidebar); border-right:1px solid var(--border-subtle)">
+    <div class="flex items-center gap-2 px-5 py-5" style="border-bottom:1px solid var(--border-subtle)">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white font-bold shadow-md shadow-amber-500/20">CI</div>
+      <div>
+        <p class="text-slate-900 font-bold text-sm leading-none">CoalIntel AI</p>
+        <p class="text-[10px] text-slate-500 mt-0.5">From Documents to Decisions</p>
+      </div>
+    </div>
+    <nav class="flex-1 py-4 space-y-1 text-sm" id="sidebar-nav">
+      <button data-view="dashboard" class="nav-link active-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button data-view="documents" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M9 12h6M9 16h6"/></svg>
+        Documents
+      </button>
+      <button data-view="query" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        AI Query
+      </button>
+      <button data-view="reports" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M9 15l2 2 4-5"/></svg>
+        Reports
+      </button>
+      <button data-view="analytics" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V10M10 20V4M17 20v-7"/></svg>
+        Analytics
+      </button>
+    </nav>
+    <div class="px-4 py-4 flex items-center justify-between" style="border-top:1px solid var(--border-subtle)">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs text-white font-semibold bg-gradient-to-tr from-amber-500 to-rose-500" id="user-avatar">A</div>
+        <div>
+          <p class="text-xs text-slate-900 font-semibold" id="user-name-label">Admin</p>
+          <p class="text-[10px] text-slate-500">Operations Console</p>
+        </div>
+      </div>
+      <button id="logout-btn" title="Log out" class="text-slate-500 hover:text-rose-600 text-xs">Logout</button>
+    </div>
+  </aside>
+
+  <main class="flex-1 min-h-screen overflow-y-auto">
+
+    <!-- Illustrated banner (replaces plain topbar) with search + profile overlaid -->
+    <div class="app-banner">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-amber-500/20">CI</div>
+        <div>
+          <p class="text-slate-900 font-bold text-sm leading-none">CoalIntel AI</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">From Documents to Decisions</p>
+        </div>
+      </div>
+      <div class="app-banner-utility">
+        <div class="topbar-search" style="max-width:220px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input id="topbar-search-input" type="text" placeholder="Search documents, mines..." />
+        </div>
+        <div class="relative">
+          <div id="profile-btn" class="profile-pill">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs text-white font-semibold bg-gradient-to-tr from-amber-500 to-rose-500" id="topbar-avatar">A</div>
+            <div class="hidden sm:block text-left">
+              <p class="text-xs text-slate-900 font-semibold leading-none" id="topbar-username">Admin</p>
+              <p class="text-[10px] text-slate-500">Administrator</p>
+            </div>
+          </div>
+          <div id="profile-dropdown" class="dropdown-panel hidden" style="width:180px">
+            <div class="dropdown-item" id="profile-logout-btn">Logout</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-8 space-y-8">
+
+      <!-- ===== DASHBOARD VIEW ===== -->
+      <section data-panel="dashboard">
+        <h2 class="text-lg font-bold mb-1">Dashboard</h2>
+        <p class="text-sm mb-6" style="color:var(--text-secondary)">A live operational view of processed records, extraction quality and production signals.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/></svg></div>
+            <div><p class="stat-value" id="stat-total-docs">0</p><p class="stat-label">Documents Indexed</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
+            <div><p class="stat-value" id="stat-avg-confidence">0%</p><p class="stat-label">Extraction Quality</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg></div>
+            <div><p class="stat-value" id="stat-categories">0</p><p class="stat-label">Document Categories</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/></svg></div>
+            <div><p class="stat-value" id="stat-mines">0</p><p class="stat-label">Mines / Operations</p></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div class="card">
+            <h3 class="card-title">Production Trend</h3>
+            <div class="chart-container"><canvas id="productionTrendChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Document Portfolio</h3>
+            <div class="flex items-center justify-center gap-8 py-2">
+              <div class="donut-wrap">
+                <canvas id="docTypeChart"></canvas>
+                <div class="donut-center">
+                  <span class="donut-total" id="docType-total">0</span>
+                  <span class="donut-caption">Documents</span>
+                </div>
+              </div>
+              <div class="legend-list" id="docType-legend" style="min-width:150px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button class="action-card" data-view="query">
+            <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+            <div><p class="title">Ask CoalIntel</p><p class="subtitle">Evidence-grounded document Q&amp;A</p></div>
+          </button>
+          <button class="action-card" data-view="reports">
+            <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg></span>
+            <div><p class="title">Report Builders</p><p class="subtitle">Decision-ready summaries</p></div>
+          </button>
+          <button class="action-card" data-view="documents">
+            <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div><p class="title">Document Validation</p><p class="subtitle">Classification &amp; extraction checks</p></div>
+          </button>
+          <button class="action-card" data-view="analytics">
+            <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 2 5-7"/></svg></span>
+            <div><p class="title">Operational Analytics</p><p class="subtitle">Trends, categories &amp; quality</p></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== DOCUMENTS / UPLOAD VIEW ===== -->
+      <section data-panel="documents" class="hidden">
+        <h2 class="text-lg font-bold mb-1">Document Intelligence</h2>
+        <p class="text-sm mb-6" style="color:var(--text-secondary)">Ingest mining records, extract structured fields, classify documents and keep source evidence traceable.</p>
+
+        <div class="card mb-6">
+          <div id="dropzone" class="dropzone">
+            <p class="text-sm font-semibold" style="color:var(--text-secondary)">Drop mining documents here</p>
+            <p class="text-xs text-slate-500 my-2">or</p>
+            <button id="browse-btn" class="btn-gradient text-white text-xs font-semibold px-4 py-2 rounded-lg">Browse Files</button>
+            <input id="file-input" type="file" class="hidden" accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.docx,.csv,.json,.txt" />
+            <p class="text-[11px] text-slate-500 mt-3">PDF, DOCX, XLSX, XLS, CSV, JSON, TXT, JPG and PNG • Files are processed locally by the demo</p>
+          </div>
+          <div id="processing-queue" class="mt-4 space-y-2"></div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="card-title mb-0" id="documents-count-title">Indexed Documents</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs" id="documents-table">
+              <thead>
+                <tr class="text-left border-b" style="border-color:var(--border-subtle)">
+                  <th class="py-2 pr-4" data-sort="filename">Filename</th>
+                  <th class="py-2 pr-4" data-sort="category">Category</th>
+                  <th class="py-2 pr-4" data-sort="confidence">Confidence</th>
+                  <th class="py-2 pr-4" data-sort="mine">Mine</th>
+                  <th class="py-2 pr-4" data-sort="year">Year</th>
+                  <th class="py-2 pr-4" data-sort="production">Production</th>
+                  <th class="py-2 pr-4">Source</th>
+                  <th class="py-2 pr-4" data-sort="upload_time">Uploaded</th>
+                </tr>
+              </thead>
+              <tbody id="documents-tbody"></tbody>
+            </table>
+            <p id="documents-empty" class="text-xs text-slate-500 py-4">No documents uploaded yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== AI QUERY VIEW (two-column) ===== -->
+      <section data-panel="query" class="hidden">
+        <h2 class="text-lg font-bold mb-1">Ask CoalIntel</h2>
+        <p class="text-sm mb-6" style="color:var(--text-secondary)">Ask a natural-language question and receive an evidence-grounded answer with source references and production trends.</p>
+
+        <div class="card mb-6">
+          <div class="flex gap-2">
+            <input id="query-input" type="text" placeholder="e.g. How much did coal production at Kothagudem OCP grow from 2020 to 2026?"
+                   class="flex-1 rounded-lg px-3 py-2 text-sm" />
+            <button id="query-btn" class="btn-gradient text-white text-sm font-semibold px-5 py-2 rounded-lg whitespace-nowrap">Ask AI</button>
+          </div>
+        </div>
+
+        <div id="query-response" class="hidden query-grid">
+          <div class="card">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="card-title mb-0">Answer</h3>
+              <span id="query-verified-badge" class="text-[11px] px-2 py-1 rounded-full font-semibold" style="background:rgba(16,185,129,0.15); color:#34d399;">Evidence grounded</span>
+            </div>
+            <p id="query-answer" class="text-sm mb-4" style="color:var(--text-primary)"></p>
+
+            <div id="query-table-wrap" class="hidden mb-5 overflow-x-auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Production (Tonnes)</th>
+                  </tr>
+                </thead>
+                <tbody id="query-trend-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="query-trend-wrap" class="hidden">
+              <div class="chart-container query-chart"><canvas id="queryTrendChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="query-insights-wrap" class="hidden card">
+              <p class="card-title">Derived Insights</p>
+              <ul id="query-insights" class="list-disc list-inside text-sm space-y-1"></ul>
+            </div>
+            <div class="card">
+              <p class="card-title">Source Evidence</p>
+              <div id="query-sources"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== REPORTS VIEW (form + preview) ===== -->
+      <section data-panel="reports" class="hidden">
+        <h2 class="text-lg font-bold mb-1">Report Builder</h2>
+        <p class="text-sm mb-6" style="color:var(--text-secondary)">Create structured mining reports from indexed records, with traceable sources, trends and derived observations.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl">
+          <div class="card">
+            <div class="space-y-4">
+              <div>
+                <label class="text-xs font-semibold" style="color:var(--text-secondary)">Report Type</label>
+                <select id="report-type" class="mt-1 w-full rounded-lg px-3 py-2 text-sm">
+                  <option>Production Analysis Report</option>
+                  <option>Safety Compliance Report</option>
+                  <option>Environmental Summary Report</option>
+                  <option>General Mining Report</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold" style="color:var(--text-secondary)">Mine / Project</label>
+                <select id="report-mine" class="mt-1 w-full rounded-lg px-3 py-2 text-sm">
+                  <option value="">All Mines</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs font-semibold" style="color:var(--text-secondary)">Period From</label>
+                  <input id="report-from" type="number" placeholder="2020" class="mt-1 w-full rounded-lg px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold" style="color:var(--text-secondary)">Period To</label>
+                  <input id="report-to" type="number" placeholder="2026" class="mt-1 w-full rounded-lg px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-semibold" style="color:var(--text-secondary)">Format</label>
+                <div class="flex gap-4 mt-1 text-sm">
+                  <label class="flex items-center gap-1"><input type="radio" name="report-format" value="pdf" checked /> PDF</label>
+                  <label class="flex items-center gap-1"><input type="radio" name="report-format" value="docx" /> Word (DOCX)</label>
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1" style="color:var(--text-secondary)">Include</label>
+                <div class="grid grid-cols-2 gap-1 text-sm">
+                  <label class="flex items-center gap-1"><input type="checkbox" id="sec-summary" checked /> Summary</label>
+                  <label class="flex items-center gap-1"><input type="checkbox" id="sec-tables" checked /> Tables</label>
+                  <label class="flex items-center gap-1"><input type="checkbox" id="sec-insights" checked /> AI Derived Insights</label>
+                  <label class="flex items-center gap-1"><input type="checkbox" id="sec-sources" checked /> Source References</label>
+                </div>
+              </div>
+              <button id="generate-report-btn" class="btn-gradient w-full text-white text-sm font-semibold py-2.5 rounded-lg">
+                Generate Report
+              </button>
+              <p id="report-status" class="text-xs hidden"></p>
+            </div>
+          </div>
+
+          <div class="report-preview">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-amber-500/20">CI</div>
+              <p class="text-slate-900 text-xs font-bold">CoalIntel AI</p>
+            </div>
+            <div>
+              <p id="rp-type" class="text-slate-900 text-xl font-bold leading-tight">Production Analysis Report</p>
+              <p id="rp-period" class="text-slate-600 text-sm mt-1">2020 - 2026</p>
+              <p id="rp-mine" class="text-slate-500 text-xs mt-1">All Mines</p>
+            </div>
+            <div class="rp-footer">
+              <span>AI-POWERED ANALYSIS</span><span>DATA-BACKED INSIGHTS</span><span>COMPLIANCE-READY</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ANALYTICS VIEW ===== -->
+      <section data-panel="analytics" class="hidden">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Operational intelligence</div>
+            <h2 class="text-2xl font-bold mb-1">Analytics &amp; Quality</h2>
+            <p class="text-sm" style="color:var(--text-secondary)">Understand document coverage, production signals and extraction quality across the indexed corpus.</p>
+          </div>
+          <div class="live-badge"><span class="live-dot"></span>Live from indexed records</div>
+        </div>
+
+        <div id="analytics-mini-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title mb-1">Document Coverage</h3>
+                <p class="card-subtitle">Records by operational category</p>
+              </div>
+              <span class="metric-chip">Classification</span>
+            </div>
+            <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title mb-1">Records by Year</h3>
+                <p class="card-subtitle">Indexed documents with extracted year fields</p>
+              </div>
+              <span class="metric-chip">Coverage</span>
+            </div>
+            <div class="chart-container"><canvas id="yearCountChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="card lg:col-span-2">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title mb-1">Operational Readout</h3>
+                <p class="card-subtitle">Signals derived from the current dataset</p>
+              </div>
+            </div>
+            <div id="analytics-quick-insights" class="insight-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title mb-1">Data Quality</h3>
+                <p class="card-subtitle">Extraction confidence requiring attention</p>
+              </div>
+            </div>
+            <div id="analytics-quality" class="quality-panel"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- Toast notifications (top-right, auto-dismiss) -->
+<div id="toast-stack" class="toast-stack"></div>
+
+<!-- Document detail modal -->
+<div id="doc-modal-backdrop" class="modal-backdrop hidden">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <p id="doc-modal-filename" class="modal-title"></p>
+        <p id="doc-modal-meta" class="modal-subtitle"></p>
+      </div>
+      <button id="doc-modal-close" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="doc-modal-fields" class="modal-field-grid"></div>
+      <p class="card-title" style="margin-top:1.25rem">Extracted Text</p>
+      <pre id="doc-modal-text" class="modal-text-block"></pre>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
