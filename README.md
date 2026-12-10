@@ -1,6 +1,6 @@
 # CoalIntel AI
 AI-Powered Geological, Mining and Reporting Solution for CMPDI / CIL Subsidiaries
-
+ 
 
 
 ## 1. System requirements
